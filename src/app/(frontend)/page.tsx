@@ -13,7 +13,7 @@ import { UpcomingEventsSection } from '@/components/public/home/UpcomingEventsSe
 import { Marquee } from '@/components/public/Marquee'
 
 // Minimums the association asked the homepage counters to show. A real count wins once it passes these.
-const COUNTER_MINIMUMS = { members: 1000, districts: 36, yearsServing: 1 } as const
+const COUNTER_MINIMUMS = { members: 3000, districts: 36, yearsServing: 1 } as const
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
