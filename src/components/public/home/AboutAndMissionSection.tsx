@@ -3,6 +3,63 @@ import { ScrollReveal } from '../ScrollReveal'
 import { Section } from '../Section'
 import type { AssociationSetting, HomepageContent as HomepageContentType } from '../../../../payload-types'
 
+// Long-form detail for the Advocacy & Welfare pillar, revealed by its "See more" control.
+// Wording is the association's own and is kept exactly as supplied.
+const ADVOCACY_DETAILS: { heading: string; body: string }[] = [
+  {
+    heading: 'Student Advocacy & Representation',
+    body: "We raise students' voices before colleges, universities and concerned authorities to ensure their rights, concerns and demands receive attention. We work for fair policies, transparent administration and meaningful student representation.",
+  },
+  {
+    heading: '2. Hostel & Accommodation',
+    body: 'We advocate for accessible, safe, hygienic and adequate hostel facilities for every eligible student. Our focus includes hostel availability, accommodation standards, female student safety, infrastructure and basic amenities.',
+  },
+  {
+    heading: '3. Mess & Food Facilities',
+    body: 'We work towards affordable, hygienic and nutritious food facilities in medical colleges and hostels. Students deserve quality meals, transparent mess management and a voice in decisions affecting their daily lives.',
+  },
+  {
+    heading: '4. Academic Support & Study Environment',
+    body: 'We strive for a better academic environment through proper libraries, study spaces, reading facilities and student-friendly academic administration. We raise concerns related to examinations, attendance, schedules and academic difficulties.',
+  },
+  {
+    heading: '5. Better Campus Facilities',
+    body: 'We advocate for improved infrastructure and essential facilities, including clean drinking water, sanitation, common rooms, sports facilities and safe campus environments. Our aim is to make every institution a better place to learn and live.',
+  },
+  {
+    heading: '6. Student Events & Cultural Activities',
+    body: 'We organise inter-college events, cultural programmes, competitions and student gatherings to build unity beyond classrooms. We encourage talent, creativity, teamwork and a sense of belonging among students.',
+  },
+  {
+    heading: '7. Sports, Fitness & Student Wellness',
+    body: 'We promote sports, trekking, fitness activities and wellness initiatives to encourage a healthy and balanced student life. Because a healthy student community builds a stronger medical fraternity.',
+  },
+  {
+    heading: '8. Community Health & Social Outreach',
+    body: 'We encourage students to participate in health camps, awareness campaigns and community service initiatives. Our aim is to connect medical education with social responsibility and public health needs.',
+  },
+  {
+    heading: '9. Academic Development, CME & Research',
+    body: 'We create opportunities for academic interaction, continuing medical education, research awareness and knowledge-sharing. We aim to support students in developing clinical knowledge, scientific thinking and professional skills.',
+  },
+  {
+    heading: '10. Networking & Mentorship',
+    body: 'We connect students across Maharashtra, colleges and medical disciplines to build a supportive network. Through peer interaction and mentorship, we encourage guidance, collaboration and leadership development.',
+  },
+  {
+    heading: 'Medical Administration & Finance',
+    body: 'We facilitate discussions on medical college administration, healthcare financing, institutional management, medical education policies and regulatory frameworks. Our aim is to help students understand the administrative and financial systems that shape medical education and healthcare delivery.',
+  },
+  {
+    heading: '12. Future of Medical Practice & Corporate Healthcare',
+    body: 'We encourage discussions on the evolving healthcare industry, corporate hospital models, healthcare entrepreneurship and the future of medical practice. We aim to prepare students for emerging opportunities, leadership roles and the changing landscape of modern healthcare.',
+  },
+]
+
+function isAdvocacyPillar(title: string) {
+  return title.toLowerCase().includes('advocacy')
+}
+
 export function AboutAndMissionSection({
   homepage,
   association,
@@ -47,6 +104,25 @@ export function AboutAndMissionSection({
                     {pillar.title}
                   </b>
                   <span className="text-[var(--color-mute)]">{pillar.description}</span>
+                  {isAdvocacyPillar(pillar.title) && (
+                    <details className="group mt-4">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--color-gold)] px-4 py-2 text-sm font-semibold text-[var(--color-gold)] transition-colors hover:border-[var(--color-saffron)] hover:text-[var(--color-saffron)] [&::-webkit-details-marker]:hidden">
+                        <span className="group-open:hidden">See more</span>
+                        <span className="hidden group-open:inline">See less</span>
+                        <span aria-hidden="true" className="transition-transform group-open:rotate-180">
+                          ▾
+                        </span>
+                      </summary>
+                      <div className="mt-5 space-y-5 border-l-2 border-[var(--color-saffron)] pl-4 md:pl-6">
+                        {ADVOCACY_DETAILS.map((item) => (
+                          <div key={item.heading}>
+                            <h3 className="text-base font-bold text-[var(--color-paper)]">{item.heading}</h3>
+                            <p className="mt-1 text-sm leading-relaxed text-[var(--color-mute)]">{item.body}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
                 </li>
               ))}
             </ul>
