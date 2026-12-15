@@ -1,0 +1,142 @@
+import config from '@payload-config'
+import { NextResponse } from 'next/server'
+import { getPayload } from 'payload'
+import { verifyCaptchaToken } from '../../../../../lib/captcha'
+import { validateUploadedFile } from '../../../../../lib/fileValidation'
+import { checkRateLimit, getClientIp } from '../../../../../lib/rateLimit'
+import { membershipApplicationSchema } from '../../../../../lib/validation/membershipSchema'
+
+type DocumentType = 'medical_registration_certificate' | 'qualification_certificate' | 'photograph' | 'other'
+
+const DOCUMENT_FIELDS: Record<string, DocumentType> = {
+  medicalRegistrationCertificate: 'medical_registration_certificate',
+  qualificationCertificate: 'qualification_certificate',
+  photograph: 'photograph',
+  otherDocument: 'other',
+}
+
+/** Converts empty-string form values to undefined so optional Payload
+ * select fields never receive "" (which Payload's generated types reject
+ * — they expect the literal enum values, null, or undefined). */
+const emptyToUndefined = <T extends Record<string, unknown>>(obj: T): T => {
+  const result = { ...obj }
+  for (const key of Object.keys(result)) {
+    if (result[key] === '') (result as Record<string, unknown>)[key] = undefined
+  }
+  return result
+}
+
+export async function POST(req: Request) {
+  const ip = getClientIp(req.headers)
+
+  const { allowed, retryAfterMs } = checkRateLimit(`membership-apply:${ip}`)
+  if (!allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil(retryAfterMs / 1000)) } },
+    )
+  }
+
+  let formData: FormData
+  try {
+    formData = await req.formData()
+  } catch {
+    return NextResponse.json({ error: 'Invalid form submission.' }, { status: 400 })
+  }
+
+  const fields: Record<string, string> = {}
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === 'string') fields[key] = value
+  }
+
+  const parsed = membershipApplicationSchema.safeParse(fields)
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'Please check the submitted details.', issues: parsed.error.flatten() },
+      { status: 400 },
+    )
+  }
+
+  const captchaOk = await verifyCaptchaToken(parsed.data.captchaToken, ip)
+  if (!captchaOk) {
+    return NextResponse.json({ error: 'CAPTCHA verification failed.' }, { status: 400 })
+  }
+
+  // Validate every provided file's actual content before touching the DB.
+  const fileEntries: Array<{ fieldName: string; file: File }> = []
+  for (const fieldName of Object.keys(DOCUMENT_FIELDS)) {
+    const value = formData.get(fieldName)
+    if (value instanceof File && value.size > 0) {
+      fileEntries.push({ fieldName, file: value })
+    }
+  }
+
+  const validatedFiles: Array<{ fieldName: string; buffer: Buffer; mimeType: string; name: string }> = []
+  for (const { fieldName, file } of fileEntries) {
+    const buffer = Buffer.from(await file.arrayBuffer())
+    const result = await validateUploadedFile(buffer)
+    if (!result.valid) {
+      return NextResponse.json({ error: `${fieldName}: ${result.error}` }, { status: 400 })
+    }
+    validatedFiles.push({ fieldName, buffer, mimeType: result.detectedMimeType!, name: file.name })
+  }
+
+  const payload = await getPayload({ config })
+
+  const {
+    accuracyDeclaration: _accuracyDeclaration,
+    privacyAcknowledgement: _privacyAcknowledgement,
+    consentToProcessing: _consentToProcessing,
+    captchaToken: _captchaToken,
+    yearsOfExperience,
+    ...rest
+  } = parsed.data
+
+  try {
+    const sanitized = emptyToUndefined(rest) as Omit<typeof rest, 'gender' | 'practiceType'> & {
+      gender?: 'Male' | 'Female' | 'Other' | 'Prefer not to say'
+      practiceType?: 'Government' | 'Private' | 'Academic' | 'Other'
+    }
+
+    const application = await payload.create({
+      collection: 'membership-applications',
+      data: {
+        ...sanitized,
+        yearsOfExperience,
+        accuracyDeclaration: true,
+        privacyAcknowledgement: true,
+        consentToProcessing: true,
+        status: 'submitted',
+      },
+      overrideAccess: true,
+    })
+
+    const documentIds: string[] = []
+    for (const { fieldName, buffer, mimeType, name } of validatedFiles) {
+      const doc = await payload.create({
+        collection: 'membership-documents',
+        data: {
+          application: application.id,
+          documentType: DOCUMENT_FIELDS[fieldName],
+        },
+        file: { data: buffer, mimetype: mimeType, name, size: buffer.byteLength },
+        overrideAccess: true,
+      })
+      documentIds.push(String(doc.id))
+    }
+
+    if (documentIds.length > 0) {
+      await payload.update({
+        collection: 'membership-applications',
+        id: application.id,
+        data: { documents: documentIds },
+        overrideAccess: true,
+      })
+    }
+
+    return NextResponse.json({ success: true, referenceNumber: application.referenceNumber })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Submission failed.'
+    return NextResponse.json({ error: message }, { status: 400 })
+  }
+}

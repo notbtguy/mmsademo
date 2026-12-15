@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="stateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a1f"/>
+      <stop offset="100%" stop-color="#f5c76a"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="200" r="196" fill="#0d1b4c"/>
+  <circle cx="200" cy="200" r="170" fill="#ffffff"/>
+  <circle cx="200" cy="200" r="170" fill="none" stroke="#0d1b4c" stroke-width="2"/>
+
+  <text x="62.78" y="255.44" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-112.00 62.78 255.44)">M</text>
+<text x="58.02" y="241.79" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-106.40 58.02 241.79)">A</text>
+<text x="54.62" y="227.73" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-100.80 54.62 227.73)">H</text>
+<text x="52.61" y="213.41" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-95.20 52.61 213.41)">A</text>
+<text x="52.00" y="198.97" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-89.60 52.00 198.97)">R</text>
+<text x="52.81" y="184.53" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-84.00 52.81 184.53)">A</text>
+<text x="55.02" y="170.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-78.40 55.02 170.24)">S</text>
+<text x="58.62" y="156.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-72.80 58.62 156.24)">H</text>
+<text x="63.56" y="142.65" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-67.20 63.56 142.65)">T</text>
+<text x="69.81" y="129.61" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-61.60 69.81 129.61)">R</text>
+<text x="77.30" y="117.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-56.00 77.30 117.24)">A</text>
+<text x="85.96" y="105.66" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-50.40 85.96 105.66)"> </text>
+<text x="95.71" y="94.98" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-44.80 95.71 94.98)">M</text>
+<text x="106.46" y="85.31" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-39.20 106.46 85.31)">E</text>
+<text x="118.10" y="76.73" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-33.60 118.10 76.73)">D</text>
+<text x="130.52" y="69.32" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-28.00 130.52 69.32)">I</text>
+<text x="143.60" y="63.17" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-22.40 143.60 63.17)">C</text>
+<text x="157.22" y="58.32" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-16.80 157.22 58.32)">A</text>
+<text x="171.25" y="54.82" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-11.20 171.25 54.82)">L</text>
+<text x="185.56" y="52.71" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(-5.60 185.56 52.71)"> </text>
+<text x="200.00" y="52.00" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(0.00 200.00 52.00)">S</text>
+<text x="214.44" y="52.71" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(5.60 214.44 52.71)">T</text>
+<text x="228.75" y="54.82" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(11.20 228.75 54.82)">U</text>
+<text x="242.78" y="58.32" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(16.80 242.78 58.32)">D</text>
+<text x="256.40" y="63.17" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(22.40 256.40 63.17)">E</text>
+<text x="269.48" y="69.32" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(28.00 269.48 69.32)">N</text>
+<text x="281.90" y="76.73" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(33.60 281.90 76.73)">T</text>
+<text x="293.54" y="85.31" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(39.20 293.54 85.31)">'</text>
+<text x="304.29" y="94.98" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(44.80 304.29 94.98)">S</text>
+<text x="314.04" y="105.66" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(50.40 314.04 105.66)"> </text>
+<text x="322.70" y="117.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(56.00 322.70 117.24)">A</text>
+<text x="330.19" y="129.61" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(61.60 330.19 129.61)">S</text>
+<text x="336.44" y="142.65" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(67.20 336.44 142.65)">S</text>
+<text x="341.38" y="156.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(72.80 341.38 156.24)">O</text>
+<text x="344.98" y="170.24" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(78.40 344.98 170.24)">C</text>
+<text x="347.19" y="184.53" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(84.00 347.19 184.53)">I</text>
+<text x="348.00" y="198.97" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(89.60 348.00 198.97)">A</text>
+<text x="347.39" y="213.41" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(95.20 347.39 213.41)">T</text>
+<text x="345.38" y="227.73" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(100.80 345.38 227.73)">I</text>
+<text x="341.98" y="241.79" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(106.40 341.98 241.79)">O</text>
+<text x="337.22" y="255.44" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="16.5" font-weight="800" fill="#0d1b4c" text-anchor="middle" transform="rotate(112.00 337.22 255.44)">N</text>
+
+
+  <path d="M 158,128
+           L 178,120 L 196,124 L 210,118 L 228,122 L 240,116
+           L 258,124 L 262,136 L 278,140 L 290,152
+           L 288,166 L 298,176 L 294,190
+           L 282,196 L 284,208 L 270,214
+           L 268,226 L 252,230
+           L 246,242 L 228,240
+           L 218,250 L 200,246
+           L 186,252 L 172,244
+           L 160,248 L 148,236
+           L 134,234 L 128,222
+           L 114,216 L 112,202
+           L 100,194 L 104,180
+           L 94,168 L 102,154
+           L 96,142 L 110,134
+           L 118,122 L 134,126
+           L 146,116 Z"
+        fill="url(#stateGrad)" opacity="0.92"/>
+
+  <g stroke="#0d1b4c" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="130" r="7" fill="#0d1b4c"/>
+    <line x1="200" y1="137" x2="200" y2="276" stroke-width="7"/>
+    <path d="M 200,152
+             C 172,162 172,180 200,190
+             C 228,200 228,218 200,228
+             C 172,238 172,256 200,266"
+          stroke-width="5"/>
+    <path d="M 200,152 l -9,-8 M 200,152 l 3,-11" stroke-width="4"/>
+  </g>
+
+  <g fill="#0d1b4c">
+    <path d="M 140,290 C 165,280 185,280 200,288 C 215,280 235,280 260,290
+             L 260,300 C 235,292 215,292 200,298 C 185,292 165,292 140,300 Z"/>
+    <circle cx="178" cy="264" r="7"/>
+    <path d="M 178,271 C 168,271 162,280 162,290 L 194,290 C 194,280 188,271 178,271 Z"/>
+    <circle cx="222" cy="264" r="7"/>
+    <path d="M 222,271 C 212,271 206,280 206,290 L 238,290 C 238,280 232,271 222,271 Z"/>
+  </g>
+
+  <path d="M 85,300 A 128,128 0 0 0 112,336" fill="none" stroke="#0d1b4c" stroke-width="2"/>
+  <path d="M 315,300 A 128,128 0 0 1 288,336" fill="none" stroke="#0d1b4c" stroke-width="2"/>
+
+  <text x="103.34" y="267.68" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(415.00 103.34 267.68)">ए</text>
+<text x="114.35" y="281.17" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(406.54 114.35 281.17)">क</text>
+<text x="127.23" y="292.89" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(398.08 127.23 292.89)">ता</text>
+<text x="141.69" y="302.58" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(389.62 141.69 302.58)"> </text>
+<text x="157.42" y="310.05" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(381.15 157.42 310.05)">•</text>
+<text x="174.07" y="315.12" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(372.69 174.07 315.12)"> </text>
+<text x="191.29" y="317.68" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(364.23 191.29 317.68)">से</text>
+<text x="208.71" y="317.68" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(355.77 208.71 317.68)">वा</text>
+<text x="225.93" y="315.12" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(347.31 225.93 315.12)"> </text>
+<text x="242.58" y="310.05" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(338.85 242.58 310.05)">•</text>
+<text x="258.31" y="302.58" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(330.38 258.31 302.58)"> </text>
+<text x="272.77" y="292.89" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(321.92 272.77 292.89)">ने</text>
+<text x="285.65" y="281.17" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(313.46 285.65 281.17)">तृ</text>
+<text x="296.66" y="267.68" font-family="Arial, 'Noto Sans Devanagari', sans-serif" font-size="19" font-weight="700" fill="#0d1b4c" text-anchor="middle" transform="rotate(305.00 296.66 267.68)">त्व</text>
+
+</svg>

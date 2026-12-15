@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-heading: var(--font-jakarta), "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-manrope), "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+
+  /* Light/bold brand palette — same structure, fonts and saffron/gold
+     accents as the dark variant, with background/foreground roles
+     flipped to a light canvas. --color-ink stays the page-background
+     role, --color-navy the soft alternating-section-background role,
+     and --color-paper the primary-foreground-text role: only the
+     underlying hex values flip, so every component referencing these
+     semantic tokens needed no change. */
+  --color-ink: #f7f8fc;
+  --color-navy: #eef1fb;
+  --color-saffron: #ff8a1f;
+  --color-gold: #b8872e;
+  --color-paper: #0d1222;
+  --color-mute: #5b6478;
+  --color-line: #e3e6ef;
+  --color-surface: #ffffff;
+
+  /* Legacy aliases kept so existing utility classes referencing these
+     names continue to resolve while every section is restyled. */
+  --color-bg-soft: var(--color-ink);
+  --color-slate-line: var(--color-line);
+  --color-text-primary: var(--color-paper);
+  --color-text-secondary: var(--color-mute);
+  --color-teal: var(--color-saffron);
+}
+
+/* Dark mode override — same token names, same structure/fonts/saffron
+   accent, flipped back to the near-black canvas. Light (the @theme
+   values above) is the default; dark is opt-in via the toggle, which
+   stamps data-theme="dark" on <html>. Equal-specificity to :root, so
+   source order (this comes after @theme) decides — scoped overrides win
+   for any element under an html[data-theme="dark"]. */
+[data-theme='dark'] {
+  --color-ink: #060b1f;
+  --color-navy: #0d1b4c;
+  --color-gold: #f5c76a;
+  --color-paper: #eef2ff;
+  --color-mute: #9aa8d0;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-surface: rgba(255, 255, 255, 0.05);
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--color-paper);
+  background-color: var(--color-ink);
+  scroll-behavior: smooth;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Makes @tailwindcss/typography's `.prose` follow our theme tokens
+   automatically (light or dark), so RichTextRenderer never needs the
+   separate `prose-invert` class or any JS theme detection. */
+.prose {
+  --tw-prose-body: var(--color-mute);
+  --tw-prose-headings: var(--color-paper);
+  --tw-prose-lead: var(--color-mute);
+  --tw-prose-links: var(--color-saffron);
+  --tw-prose-bold: var(--color-paper);
+  --tw-prose-counters: var(--color-mute);
+  --tw-prose-bullets: var(--color-line);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-paper);
+  --tw-prose-quote-borders: var(--color-saffron);
+  --tw-prose-captions: var(--color-mute);
+  --tw-prose-code: var(--color-paper);
+  --tw-prose-pre-code: var(--color-paper);
+  --tw-prose-pre-bg: var(--color-navy);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+}
+
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--color-saffron), var(--color-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes msma-pulse-glow {
+  50% {
+    box-shadow: 0 12px 55px 2px rgba(255, 138, 31, 0.65);
+  }
+}
+.animate-pulse-glow {
+  animation: msma-pulse-glow 2.6s infinite;
+}
+
+@keyframes msma-float {
+  to {
+    transform: translate(70px, -50px) scale(1.25);
+  }
+}
+.animate-float-blob {
+  animation: msma-float 14s ease-in-out infinite alternate;
+}
+
+@keyframes msma-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: msma-spin 9s linear infinite;
+}
+.animate-spin-slow-counter {
+  animation: msma-spin 9s linear infinite reverse;
+}
+.animate-spin-reverse-slow {
+  animation: msma-spin 40s linear infinite reverse;
+}
+
+@keyframes msma-bob {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-bob {
+  animation: msma-bob 5s ease-in-out infinite;
+}
+
+@keyframes msma-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: msma-marquee 28s linear infinite;
+}
+
+@keyframes msma-rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
