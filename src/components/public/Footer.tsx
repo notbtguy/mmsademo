@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Instagram } from 'lucide-react'
 import { getPayloadClient } from '@/lib/payload'
 import { LogoMark } from './LogoMark'
 
@@ -68,6 +69,27 @@ export async function Footer() {
           <Link href="/admin" className="text-[var(--color-mute)]/60 hover:text-[var(--color-mute)]">
             Administrator Login
           </Link>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 border-t border-[var(--color-line)] pt-6 sm:flex-row">
+          <a
+            href="https://notbtguy.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-[var(--font-heading)] text-base font-bold text-[var(--color-paper)] transition-colors hover:text-[var(--color-saffron)]"
+          >
+            a bt production
+          </a>
+          <a
+            href="https://www.instagram.com/thatbtmedico"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            className="text-[var(--color-mute)] transition-colors hover:text-[var(--color-saffron)]"
+          >
+            <Instagram aria-hidden="true" strokeWidth={1.75} className="h-[18px] w-[18px]" />
+          </a>
         </div>
       </div>
     </footer>
