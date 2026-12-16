@@ -71,7 +71,7 @@ export async function Footer() {
           </Link>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 border-t border-[var(--color-line)] pt-6 sm:flex-row">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 border-t border-[var(--color-line)] pt-6">
           <a
             href="https://notbtguy.vercel.app"
             target="_blank"
