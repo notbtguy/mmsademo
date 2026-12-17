@@ -42,20 +42,43 @@ type FormValues = {
 
 const FIELD_SECTIONS_ERROR = 'Please check the submitted details.'
 
-type DocumentField = { key: string; label: string; required: boolean; message?: string }
+type DocumentField = {
+  key: string
+  label: string
+  required: boolean
+  message?: string
+  maxBytes?: number
+  sizeMessage?: string
+  hint?: string
+}
 
-/** The two uploads an application cannot be submitted without. The medical
- * registration certificate and the other supporting document stay optional. */
+const FIVE_MB = 5 * 1024 * 1024
+const ONE_MB = 1024 * 1024
+
+/** The two uploads an application cannot be submitted without, both capped at
+ * 1 MB. The medical registration certificate and the other supporting
+ * document stay optional and keep the 5 MB limit. */
 const DOCUMENT_FIELDS: DocumentField[] = [
-  { key: 'medicalRegistrationCertificate', label: 'Medical Registration Certificate', required: false },
+  { key: 'medicalRegistrationCertificate', label: 'Medical Registration Certificate', required: false, maxBytes: FIVE_MB },
   {
     key: 'qualificationCertificate',
     label: 'Qualification Certificate',
     required: true,
     message: 'Please upload your qualification certificate.',
+    maxBytes: ONE_MB,
+    sizeMessage: 'Qualification certificate must be 1 MB or smaller. Please compress the file before uploading.',
+    hint: 'Maximum 1 MB. Scanned certificates are often larger, so compress the file before uploading.',
   },
-  { key: 'photograph', label: 'Photograph', required: true, message: 'Please upload a photograph.' },
-  { key: 'otherDocument', label: 'Other Supporting Document', required: false },
+  {
+    key: 'photograph',
+    label: 'Photograph',
+    required: true,
+    message: 'Please upload a photograph.',
+    maxBytes: ONE_MB,
+    sizeMessage: 'Photograph must be 1 MB or smaller. Please compress the file before uploading.',
+    hint: 'Maximum 1 MB. Phone photos are usually several MB, so compress the file before uploading.',
+  },
+  { key: 'otherDocument', label: 'Other Supporting Document', required: false, maxBytes: FIVE_MB },
 ]
 
 export function MembershipApplicationForm({ categories }: { categories: CategoryOption[] }) {
@@ -72,14 +95,21 @@ export function MembershipApplicationForm({ categories }: { categories: Category
   } = useForm<FormValues>()
 
   const onSubmit = async (data: FormValues) => {
-    const missingDocuments: Record<string, string> = {}
+    const documentProblems: Record<string, string> = {}
     for (const field of DOCUMENT_FIELDS) {
-      if (field.required && !files[field.key]) {
-        missingDocuments[field.key] = field.message ?? 'This document is required.'
+      const file = files[field.key]
+      if (!file) {
+        if (field.required) {
+          documentProblems[field.key] = field.message ?? 'This document is required.'
+        }
+        continue
+      }
+      if (field.maxBytes && file.size > field.maxBytes) {
+        documentProblems[field.key] = field.sizeMessage ?? 'This file is too large.'
       }
     }
-    setFileErrors(missingDocuments)
-    if (Object.keys(missingDocuments).length > 0) {
+    setFileErrors(documentProblems)
+    if (Object.keys(documentProblems).length > 0) {
       setStatus('idle')
       setServerError(null)
       return
@@ -302,7 +332,7 @@ export function MembershipApplicationForm({ categories }: { categories: Category
           Accepted formats: PDF, JPG, PNG. Maximum size 5MB per file.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
-          {DOCUMENT_FIELDS.map(({ key, label, required, message }) => (
+          {DOCUMENT_FIELDS.map(({ key, label, required, maxBytes, sizeMessage, hint }) => (
             <div key={key}>
               <Label htmlFor={key}>
                 {label}
@@ -315,23 +345,36 @@ export function MembershipApplicationForm({ categories }: { categories: Category
                 required={required}
                 aria-required={required || undefined}
                 aria-invalid={fileErrors[key] ? true : undefined}
-                aria-describedby={fileErrors[key] ? `${key}-error` : undefined}
+                aria-describedby={fileErrors[key] ? `${key}-error` : hint ? `${key}-hint` : undefined}
                 onChange={(e) => {
                   const selected = e.target.files?.[0] ?? null
-                  setFiles((prev) => ({ ...prev, [key]: selected }))
+                  const tooLarge = Boolean(selected && maxBytes && selected.size > maxBytes)
+                  // An oversized file is never attached, so submit cannot send it.
+                  setFiles((prev) => ({ ...prev, [key]: tooLarge ? null : selected }))
                   setFileErrors((prev) => {
-                    if (!selected || !prev[key]) return prev
                     const next = { ...prev }
-                    delete next[key]
+                    if (tooLarge) {
+                      next[key] = sizeMessage ?? 'This file is too large.'
+                    } else if (selected) {
+                      delete next[key]
+                    } else {
+                      return prev
+                    }
                     return next
                   })
                 }}
                 className={`mt-1 block w-full text-sm text-[var(--color-text-secondary)]${fileErrors[key] ? ' border-red-500' : ''}`}
               />
-              {fileErrors[key] && (
+              {fileErrors[key] ? (
                 <p id={`${key}-error`} className="mt-1 text-sm text-red-600">
-                  {message}
+                  {fileErrors[key]}
                 </p>
+              ) : (
+                hint && (
+                  <p id={`${key}-hint`} className="mt-1 text-xs text-[var(--color-text-secondary)]">
+                    {hint}
+                  </p>
+                )
               )}
             </div>
           ))}
