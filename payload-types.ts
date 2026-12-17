@@ -214,7 +214,6 @@ export interface Media {
    */
   alt: string;
   caption?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -594,7 +593,7 @@ export interface MembershipApplication {
   medicalQualification: string;
   specialization?: string | null;
   medicalCouncil: string;
-  medicalRegistrationNumber: string;
+  medicalRegistrationNumber?: string | null;
   registrationDate?: string | null;
   yearsOfExperience?: number | null;
   currentDesignation?: string | null;
@@ -637,7 +636,6 @@ export interface MembershipDocument {
   id: string;
   application: string | MembershipApplication;
   documentType: 'medical_registration_certificate' | 'qualification_certificate' | 'photograph' | 'other';
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -971,7 +969,6 @@ export interface UsersSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1263,7 +1260,6 @@ export interface MembershipApplicationsSelect<T extends boolean = true> {
 export interface MembershipDocumentsSelect<T extends boolean = true> {
   application?: T;
   documentType?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
