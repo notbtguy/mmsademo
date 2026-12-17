@@ -100,7 +100,9 @@ export function MembershipApplicationForm({ categories }: { categories: Category
       const file = files[field.key]
       if (!file) {
         if (field.required) {
-          documentProblems[field.key] = field.message ?? 'This document is required.'
+          // Keep the more specific message from the picker (for example a
+          // rejected oversized file) instead of replacing it.
+          documentProblems[field.key] = fileErrors[field.key] ?? field.message ?? 'This document is required.'
         }
         continue
       }
@@ -348,9 +350,11 @@ export function MembershipApplicationForm({ categories }: { categories: Category
                 aria-invalid={fileErrors[key] ? true : undefined}
                 aria-describedby={fileErrors[key] ? `${key}-error` : hint ? `${key}-hint` : undefined}
                 onChange={(e) => {
-                  const selected = e.target.files?.[0] ?? null
+                  const input = e.target
+                  const selected = input.files?.[0] ?? null
                   const tooLarge = Boolean(selected && maxBytes && selected.size > maxBytes)
                   // An oversized file is never attached, so submit cannot send it.
+                  if (tooLarge) input.value = ''
                   setFiles((prev) => ({ ...prev, [key]: tooLarge ? null : selected }))
                   setFileErrors((prev) => {
                     const next = { ...prev }
