@@ -329,7 +329,8 @@ export function MembershipApplicationForm({ categories }: { categories: Category
           Document Uploads
         </legend>
         <p className="text-sm text-[var(--color-text-secondary)]">
-          Accepted formats: PDF, JPG, PNG. Maximum size 5MB per file.
+          Accepted formats: PDF, JPG, PNG. Maximum size 5MB per file, except the photograph and
+          qualification certificate, which must be 1 MB or smaller.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
           {DOCUMENT_FIELDS.map(({ key, label, required, maxBytes, sizeMessage, hint }) => (
