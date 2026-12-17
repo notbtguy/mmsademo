@@ -17,7 +17,7 @@ export const membershipApplicationSchema = z.object({
   medicalQualification: z.string().trim().min(2).max(150),
   specialization: z.string().trim().max(150).optional().or(z.literal('')),
   medicalCouncil: z.string().trim().min(2).max(150),
-  medicalRegistrationNumber: z.string().trim().min(2).max(100),
+  medicalRegistrationNumber: z.string().trim().pipe(z.union([z.literal(''), z.string().min(2).max(100)])).optional(),
   registrationDate: z.string().optional().or(z.literal('')),
   yearsOfExperience: z.coerce.number().min(0).max(80).optional(),
   currentDesignation: z.string().trim().max(150).optional().or(z.literal('')),
