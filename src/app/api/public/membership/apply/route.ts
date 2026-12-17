@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
+import { z } from 'zod'
 import { verifyCaptchaToken } from '../../../../../lib/captcha'
 import { validateUploadedFile } from '../../../../../lib/fileValidation'
 import { checkRateLimit, getClientIp } from '../../../../../lib/rateLimit'
@@ -81,8 +82,6 @@ export async function POST(req: Request) {
     validatedFiles.push({ fieldName, buffer, mimeType: result.detectedMimeType!, name: file.name })
   }
 
-  const payload = await getPayload({ config })
-
   const {
     accuracyDeclaration: _accuracyDeclaration,
     privacyAcknowledgement: _privacyAcknowledgement,
@@ -93,6 +92,31 @@ export async function POST(req: Request) {
   } = parsed.data
 
   try {
+    const payload = await getPayload({ config })
+    const categoryId = z.string().uuid().safeParse(rest.membershipCategory)
+    const category = categoryId.success
+      ? await payload.findByID({
+          collection: 'membership-categories',
+          id: categoryId.data,
+          depth: 0,
+          disableErrors: true,
+          overrideAccess: true,
+        })
+      : null
+
+    if (!category) {
+      return NextResponse.json(
+        {
+          error: 'Please check the submitted details.',
+          issues: {
+            formErrors: [],
+            fieldErrors: { membershipCategory: ['Please select a valid membership category.'] },
+          },
+        },
+        { status: 400 },
+      )
+    }
+
     const sanitized = emptyToUndefined(rest) as Omit<typeof rest, 'gender' | 'practiceType'> & {
       gender?: 'Male' | 'Female' | 'Other' | 'Prefer not to say'
       practiceType?: 'Government' | 'Private' | 'Academic' | 'Other'
@@ -136,7 +160,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, referenceNumber: application.referenceNumber })
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Submission failed.'
-    return NextResponse.json({ error: message }, { status: 400 })
+    console.error('Membership application submission failed:', err)
+    return NextResponse.json({ error: 'Submission failed.' }, { status: 400 })
   }
 }
