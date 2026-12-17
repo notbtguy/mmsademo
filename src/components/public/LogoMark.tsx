@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 const initialsOf = (name: string): string =>
@@ -49,8 +50,9 @@ export function LogoMark({
         )}
       >
         {logoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={logoUrl} alt={name} className="h-full w-full object-cover" />
+          // Served through this site's own /_next/image endpoint, so the
+          // browser never has to reach the storage host directly.
+          <Image src={logoUrl} alt={name} width={size} height={size} className="h-full w-full object-cover" />
         ) : (
           <span className="font-[var(--font-heading)] font-extrabold text-[var(--color-paper)]" style={{ fontSize: size * 0.32 }}>
             {initialsOf(name)}
