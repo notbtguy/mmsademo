@@ -182,8 +182,8 @@ export function MembershipApplicationForm({ categories }: { categories: Category
             <Input id="medicalCouncil" className={inputClass(!!errors.medicalCouncil)} {...register('medicalCouncil', { required: true })} />
           </div>
           <div>
-            <Label htmlFor="medicalRegistrationNumber">Medical Registration Number *</Label>
-            <Input id="medicalRegistrationNumber" className={inputClass(!!errors.medicalRegistrationNumber)} {...register('medicalRegistrationNumber', { required: true })} />
+            <Label htmlFor="medicalRegistrationNumber">Medical Registration Number</Label>
+            <Input id="medicalRegistrationNumber" {...register('medicalRegistrationNumber')} />
           </div>
           <div>
             <Label htmlFor="registrationDate">Registration Date</Label>
