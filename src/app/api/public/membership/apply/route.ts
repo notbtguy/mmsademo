@@ -126,6 +126,8 @@ export async function POST(req: Request) {
       collection: 'membership-applications',
       data: {
         ...sanitized,
+        // Keep the existing NOT NULL database column compatible with optional input.
+        medicalRegistrationNumber: sanitized.medicalRegistrationNumber ?? '',
         yearsOfExperience,
         accuracyDeclaration: true,
         privacyAcknowledgement: true,
