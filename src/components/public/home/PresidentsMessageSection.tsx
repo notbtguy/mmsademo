@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { RichTextRenderer } from '../RichTextRenderer'
 import { ScrollReveal } from '../ScrollReveal'
 import { Section, SectionHeading } from '../Section'
@@ -17,8 +18,7 @@ export function PresidentsMessageSection({ homepage }: { homepage: HomepageConte
       <ScrollReveal>
         <div className="flex flex-col gap-8 rounded-[26px] border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm p-8 md:flex-row">
           {photoUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={photoUrl}
               alt={homepage.presidentName || 'President'}
               width={160}
