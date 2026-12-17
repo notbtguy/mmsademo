@@ -23,6 +23,19 @@ const REQUIRED_DOCUMENT_FIELDS: Record<string, string> = {
   qualificationCertificate: 'Please upload the qualification certificate.',
 }
 
+/** The two mandatory uploads are capped at 1 MB each so a phone photo has to
+ * be compressed first. The optional documents keep the 5 MB default. */
+const DOCUMENT_SIZE_LIMITS: Record<string, { bytes: number; message: string }> = {
+  photograph: {
+    bytes: 1024 * 1024,
+    message: 'Photograph must be 1 MB or smaller. Please compress the file before uploading.',
+  },
+  qualificationCertificate: {
+    bytes: 1024 * 1024,
+    message: 'Qualification certificate must be 1 MB or smaller. Please compress the file before uploading.',
+  },
+}
+
 /** Converts empty-string form values to undefined so optional Payload
  * select fields never receive "" (which Payload's generated types reject
  * — they expect the literal enum values, null, or undefined). */
@@ -65,20 +78,26 @@ export async function POST(req: Request) {
     )
   }
 
-  // Reject a submission without the mandatory uploads before any further work,
-  // so nothing is created and the applicant gets a field-level message.
-  const missingDocuments: Record<string, string[]> = {}
-  for (const [fieldName, message] of Object.entries(REQUIRED_DOCUMENT_FIELDS)) {
+  // Reject a submission without the mandatory uploads, or with one above its
+  // size cap, before any further work: nothing is created and the applicant
+  // gets a field-level message.
+  const documentErrors: Record<string, string[]> = {}
+  for (const [fieldName, requiredMessage] of Object.entries(REQUIRED_DOCUMENT_FIELDS)) {
     const value = formData.get(fieldName)
     if (!(value instanceof File) || value.size === 0) {
-      missingDocuments[fieldName] = [message]
+      documentErrors[fieldName] = [requiredMessage]
+      continue
+    }
+    const limit = DOCUMENT_SIZE_LIMITS[fieldName]
+    if (limit && value.size > limit.bytes) {
+      documentErrors[fieldName] = [limit.message]
     }
   }
-  if (Object.keys(missingDocuments).length > 0) {
+  if (Object.keys(documentErrors).length > 0) {
     return NextResponse.json(
       {
         error: 'Please check the submitted details.',
-        issues: { formErrors: [], fieldErrors: missingDocuments },
+        issues: { formErrors: [], fieldErrors: documentErrors },
       },
       { status: 400 },
     )
