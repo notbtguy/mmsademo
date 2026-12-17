@@ -56,7 +56,7 @@ export const MembershipApplications: CollectionConfig = {
     { name: 'medicalQualification', type: 'text', required: true },
     { name: 'specialization', type: 'text' },
     { name: 'medicalCouncil', type: 'text', required: true },
-    { name: 'medicalRegistrationNumber', type: 'text', required: true, index: true },
+    { name: 'medicalRegistrationNumber', type: 'text', required: false, index: true },
     { name: 'registrationDate', type: 'date' },
     { name: 'yearsOfExperience', type: 'number' },
     { name: 'currentDesignation', type: 'text' },
