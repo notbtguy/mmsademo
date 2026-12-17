@@ -12,7 +12,7 @@ export default async function MembershipApplyPage() {
   const [{ docs: categories }, siteSettings] = await Promise.all([
     payload.find({
       collection: 'membership-categories',
-      where: { isActive: { equals: true } },
+      where: { isActive: { equals: true }, code: { equals: 'LIFE' } },
       sort: 'displayOrder',
       limit: 50,
     }),
