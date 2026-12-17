@@ -42,11 +42,28 @@ type FormValues = {
 
 const FIELD_SECTIONS_ERROR = 'Please check the submitted details.'
 
+type DocumentField = { key: string; label: string; required: boolean; message?: string }
+
+/** The two uploads an application cannot be submitted without. The medical
+ * registration certificate and the other supporting document stay optional. */
+const DOCUMENT_FIELDS: DocumentField[] = [
+  { key: 'medicalRegistrationCertificate', label: 'Medical Registration Certificate', required: false },
+  {
+    key: 'qualificationCertificate',
+    label: 'Qualification Certificate',
+    required: true,
+    message: 'Please upload your qualification certificate.',
+  },
+  { key: 'photograph', label: 'Photograph', required: true, message: 'Please upload a photograph.' },
+  { key: 'otherDocument', label: 'Other Supporting Document', required: false },
+]
+
 export function MembershipApplicationForm({ categories }: { categories: CategoryOption[] }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [serverError, setServerError] = useState<string | null>(null)
   const [referenceNumber, setReferenceNumber] = useState<string | null>(null)
   const [files, setFiles] = useState<Record<string, File | null>>({})
+  const [fileErrors, setFileErrors] = useState<Record<string, string>>({})
 
   const {
     register,
@@ -55,6 +72,19 @@ export function MembershipApplicationForm({ categories }: { categories: Category
   } = useForm<FormValues>()
 
   const onSubmit = async (data: FormValues) => {
+    const missingDocuments: Record<string, string> = {}
+    for (const field of DOCUMENT_FIELDS) {
+      if (field.required && !files[field.key]) {
+        missingDocuments[field.key] = field.message ?? 'This document is required.'
+      }
+    }
+    setFileErrors(missingDocuments)
+    if (Object.keys(missingDocuments).length > 0) {
+      setStatus('idle')
+      setServerError(null)
+      return
+    }
+
     setStatus('submitting')
     setServerError(null)
 
@@ -272,21 +302,37 @@ export function MembershipApplicationForm({ categories }: { categories: Category
           Accepted formats: PDF, JPG, PNG. Maximum size 5MB per file.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
-          {[
-            { key: 'medicalRegistrationCertificate', label: 'Medical Registration Certificate' },
-            { key: 'qualificationCertificate', label: 'Qualification Certificate' },
-            { key: 'photograph', label: 'Photograph' },
-            { key: 'otherDocument', label: 'Other Supporting Document' },
-          ].map(({ key, label }) => (
+          {DOCUMENT_FIELDS.map(({ key, label, required, message }) => (
             <div key={key}>
-              <Label htmlFor={key}>{label}</Label>
+              <Label htmlFor={key}>
+                {label}
+                {required ? ' *' : ''}
+              </Label>
               <input
                 id={key}
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
-                onChange={(e) => setFiles((prev) => ({ ...prev, [key]: e.target.files?.[0] ?? null }))}
-                className="mt-1 block w-full text-sm text-[var(--color-text-secondary)]"
+                required={required}
+                aria-required={required || undefined}
+                aria-invalid={fileErrors[key] ? true : undefined}
+                aria-describedby={fileErrors[key] ? `${key}-error` : undefined}
+                onChange={(e) => {
+                  const selected = e.target.files?.[0] ?? null
+                  setFiles((prev) => ({ ...prev, [key]: selected }))
+                  setFileErrors((prev) => {
+                    if (!selected || !prev[key]) return prev
+                    const next = { ...prev }
+                    delete next[key]
+                    return next
+                  })
+                }}
+                className={`mt-1 block w-full text-sm text-[var(--color-text-secondary)]${fileErrors[key] ? ' border-red-500' : ''}`}
               />
+              {fileErrors[key] && (
+                <p id={`${key}-error`} className="mt-1 text-sm text-red-600">
+                  {message}
+                </p>
+              )}
             </div>
           ))}
         </div>
