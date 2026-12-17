@@ -16,6 +16,13 @@ const DOCUMENT_FIELDS: Record<string, DocumentType> = {
   otherDocument: 'other',
 }
 
+/** Uploads the public application cannot be filed without. The remaining
+ * two document fields stay optional. */
+const REQUIRED_DOCUMENT_FIELDS: Record<string, string> = {
+  photograph: 'Please upload a photograph.',
+  qualificationCertificate: 'Please upload the qualification certificate.',
+}
+
 /** Converts empty-string form values to undefined so optional Payload
  * select fields never receive "" (which Payload's generated types reject
  * — they expect the literal enum values, null, or undefined). */
@@ -54,6 +61,25 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Please check the submitted details.', issues: parsed.error.flatten() },
+      { status: 400 },
+    )
+  }
+
+  // Reject a submission without the mandatory uploads before any further work,
+  // so nothing is created and the applicant gets a field-level message.
+  const missingDocuments: Record<string, string[]> = {}
+  for (const [fieldName, message] of Object.entries(REQUIRED_DOCUMENT_FIELDS)) {
+    const value = formData.get(fieldName)
+    if (!(value instanceof File) || value.size === 0) {
+      missingDocuments[fieldName] = [message]
+    }
+  }
+  if (Object.keys(missingDocuments).length > 0) {
+    return NextResponse.json(
+      {
+        error: 'Please check the submitted details.',
+        issues: { formErrors: [], fieldErrors: missingDocuments },
+      },
       { status: 400 },
     )
   }
