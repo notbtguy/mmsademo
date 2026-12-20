@@ -1,0 +1,24 @@
+// Portraits the association supplied for committee members who are not office
+// bearers. The leadership page looks a member up by the name printed on their
+// card; anything not listed here keeps the initials/logo placeholder.
+const BASE = 'https://br-patient-dust-be7rccvc.storage.c-9.us-east-2.aws.neon.tech/msma-media'
+
+const PHOTOS: Record<string, string> = {
+  'ganesh musale': `${BASE}/ganesh-musale.jpg`,
+  'anurag v': `${BASE}/anurag-vantmutte.jpg`,
+  'chinmay bhude': `${BASE}/chinmay-bhude.jpg`,
+  'sanskar changan': `${BASE}/sanskar-changan.jpg`,
+  'aryan soni': `${BASE}/aryan-soni.jpg`,
+  'rishabh mishra': `${BASE}/rishabh-mishra.jpg`,
+  'rudranil chowdhury': `${BASE}/rudranil-chowdhury.jpg`,
+  'pooja erandole': `${BASE}/pooja-erandole.jpg`,
+  'yati jain': `${BASE}/yati-jain.jpg`,
+}
+
+function key(name: string) {
+  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+export function committeePhotoUrl(name: string): string | null {
+  return PHOTOS[key(name)] ?? null
+}
