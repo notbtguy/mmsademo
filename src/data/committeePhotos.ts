@@ -13,6 +13,9 @@ const PHOTOS: Record<string, string> = {
   'rudranil chowdhury': `${BASE}/rudranil-chowdhury.jpg`,
   'pooja erandole': `${BASE}/pooja-erandole.jpg`,
   'yati jain': `${BASE}/yati-jain.jpg`,
+  'onkar hole': `${BASE}/Onkar Hole Nashik Division Head-52043bb9-695b5a2b.jpg`,
+  'pavan satarkar': `${BASE}/PAVAN SATKAR (NAGPUR DIV VICE-COORDINATOR)-14387ea3-27eaf2d8.jpg`,
+  'pavan satkar': `${BASE}/PAVAN SATKAR (NAGPUR DIV VICE-COORDINATOR)-14387ea3-27eaf2d8.jpg`,
 }
 
 function key(name: string) {
