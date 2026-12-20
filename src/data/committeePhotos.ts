@@ -6,6 +6,7 @@ const BASE = 'https://br-patient-dust-be7rccvc.storage.c-9.us-east-2.aws.neon.te
 const PHOTOS: Record<string, string> = {
   'ganesh musale': `${BASE}/ganesh-musale.jpg`,
   'anurag v': `${BASE}/anurag-vantmutte.jpg`,
+  'anurag vantmutte': `${BASE}/anurag-vantmutte.jpg`,
   'chinmay bhude': `${BASE}/chinmay-bhude.jpg`,
   'sanskar changan': `${BASE}/sanskar-changan.jpg`,
   'aryan soni': `${BASE}/aryan-soni.jpg`,
