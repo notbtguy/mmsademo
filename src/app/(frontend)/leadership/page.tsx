@@ -84,7 +84,7 @@ export default async function LeadershipPage() {
                 <PersonCard
                   name={member.name}
                   designation={member.designation}
-                  photoUrl={committeePhotoUrl(member.name)}
+                  photoUrl={committeePhotoUrl(member.name, member.designation)}
                 />
               </ScrollReveal>
             ))}
