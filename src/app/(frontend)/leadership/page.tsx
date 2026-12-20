@@ -4,6 +4,7 @@ import { PageHero } from '@/components/public/PageHero'
 import { ScrollReveal } from '@/components/public/ScrollReveal'
 import { Section, SectionHeading } from '@/components/public/Section'
 import { getPayloadClient } from '@/lib/payload'
+import { committeePhotoUrl } from '@/data/committeePhotos'
 import type { Committee, OfficeBearer } from '../../../../payload-types'
 
 export const metadata: Metadata = { title: 'Leadership' }
@@ -80,7 +81,11 @@ export default async function LeadershipPage() {
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-4">
             {(committee.members ?? []).map((member, i) => (
               <ScrollReveal key={member.id ?? `${committee.id}-${i}`} delay={Math.min(i, 8) * 0.04}>
-                <PersonCard name={member.name} designation={member.designation} />
+                <PersonCard
+                  name={member.name}
+                  designation={member.designation}
+                  photoUrl={committeePhotoUrl(member.name)}
+                />
               </ScrollReveal>
             ))}
           </div>
