@@ -19,7 +19,7 @@ const PHOTOS: Record<string, string> = {
   'pavan satkar': `${BASE}/PAVAN SATKAR (NAGPUR DIV VICE-COORDINATOR)-14387ea3-27eaf2d8.jpg`,
   // Two different people share this name on the leadership page, so this one is
   // keyed by name and post to keep the photo off the Solapur district row.
-  'arham mehta|vice coordinator pune': `${BASE}/arham-mehta.jpg`,
+  'arham mehta|vice coordinator pune': `${BASE}/arham-mehta-face.jpg`,
 }
 
 function key(value: string) {
