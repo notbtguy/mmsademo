@@ -16,12 +16,16 @@ const PHOTOS: Record<string, string> = {
   'onkar hole': `${BASE}/Onkar Hole Nashik Division Head-52043bb9-695b5a2b.jpg`,
   'pavan satarkar': `${BASE}/PAVAN SATKAR (NAGPUR DIV VICE-COORDINATOR)-14387ea3-27eaf2d8.jpg`,
   'pavan satkar': `${BASE}/PAVAN SATKAR (NAGPUR DIV VICE-COORDINATOR)-14387ea3-27eaf2d8.jpg`,
+  // Two different people share this name on the leadership page, so this one is
+  // keyed by name and post to keep the photo off the Solapur district row.
+  'arham mehta|vice coordinator pune': `${BASE}/arham-mehta.jpg`,
 }
 
-function key(name: string) {
-  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+function key(value: string) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
-export function committeePhotoUrl(name: string): string | null {
-  return PHOTOS[key(name)] ?? null
+export function committeePhotoUrl(name: string, designation?: string | null): string | null {
+  const byRole = designation ? PHOTOS[`${key(name)}|${key(designation)}`] : undefined
+  return byRole ?? PHOTOS[key(name)] ?? null
 }
